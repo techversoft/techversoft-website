@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://techversoft.com"),
   title: 'Techversoft Innovations - Smart Digital Solutions for Modern Businesses',
   description: 'Transform your business with Techversoft Innovations. Expert services in web development, mobile apps, AI-driven systems, digital marketing, and SEO in India.',
   keywords: 'Techversoft Innovations, IT company India, web development, mobile app development, digital marketing, SEO services, AI solutions, Hyderabad IT company',

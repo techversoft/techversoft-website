@@ -6,6 +6,7 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TalkToUsModal } from './TalkToUsModal';
 import { services } from '@/constants/services';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,9 +44,18 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-[#00A9B0] rounded-lg flex items-center justify-center shadow-lg shadow-[#00A9B0]/20">
+            {/* <div className="w-10 h-10 bg-[#00A9B0] rounded-lg flex items-center justify-center shadow-lg shadow-[#00A9B0]/20">
               <span className="text-white font-bold text-xl">IT</span>
-            </div>
+            </div> */}
+          <div className="flex items-center">
+  <Image
+    src="/logo.png"
+    alt="Techversoft Logo"
+    width={60}
+    height={60}
+    className="object-contain"
+  />
+</div>
             <span className="text-2xl font-bold text-white tracking-tight">
               {process.env.NEXT_PUBLIC_COMPANY_NAME || 'IT Solutions'}
             </span>
