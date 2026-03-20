@@ -8,5 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: '/private/',
     },
     sitemap: 'https://techversoft.com/sitemap.xml',
+    host: 'https://techversoft.com',
   };
 }

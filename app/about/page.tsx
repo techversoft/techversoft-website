@@ -129,6 +129,9 @@ export default function AboutPage() {
                   src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg"
                   alt="Team collaboration"
                   className="w-full h-96 object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
               <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-[#00A9B0]/10 rounded-2xl -z-10 border border-[#00A9B0]/20" />
@@ -235,6 +238,9 @@ export default function AboutPage() {
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/40" />
                 </div>

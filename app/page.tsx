@@ -256,6 +256,9 @@ export default function Home() {
                               src={project.image}
                               alt={project.title}
                               className="w-full h-full object-cover transition-transform duration-1000 hover:scale-110"
+                              loading={index === 0 ? 'eager' : 'lazy'}
+                              decoding="async"
+                              sizes="(max-width: 768px) 100vw, 50vw"
                             />
                             <div className="absolute inset-0 bg-black/40 pointer-events-none" />
                           </div>
@@ -382,6 +385,9 @@ export default function Home() {
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-black/40" />
                   <Badge className="absolute top-4 right-4 bg-white text-gray-900">

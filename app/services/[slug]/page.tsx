@@ -89,7 +89,14 @@ export default function ServiceDetailPage() {
               className="relative"
             >
               <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/5">
-                <img src={service.image} alt={service.title} className="w-full aspect-[4/3] object-cover" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full aspect-[4/3] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
               <div className="absolute -bottom-6 -left-6 bg-[#00A9B0] p-8 rounded-3xl shadow-xl hidden md:block">
                 <div className="text-4xl font-black text-white mb-1">{service.metrics[0].value}</div>
