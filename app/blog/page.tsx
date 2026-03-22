@@ -9,98 +9,15 @@ import { Input } from '@/components/ui/input';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Calendar, User, ArrowRight, Search } from 'lucide-react';
+import { blogPosts } from '@/constants/blogPosts';
 
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'SEO', 'AI', 'Web Development', 'Digital Marketing', 'Mobile Apps'];
+  const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))];
 
-  const articles = [
-    {
-      title: '10 Essential SEO Strategies for 2024',
-      excerpt: 'Discover the latest SEO techniques that will boost your website\'s visibility and drive organic traffic in the competitive digital landscape.',
-      category: 'SEO',
-      author: 'Sarah Johnson',
-      date: 'March 15, 2024',
-      image: 'https://images.pexels.com/photos/270637/pexels-photo-270637.jpeg',
-      readTime: '8 min read',
-    },
-    {
-      title: 'How AI is Transforming Business Operations',
-      excerpt: 'Explore how artificial intelligence is revolutionizing business processes, from customer service automation to predictive analytics.',
-      category: 'AI',
-      author: 'Michael Chen',
-      date: 'March 12, 2024',
-      image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg',
-      readTime: '10 min read',
-    },
-    {
-      title: 'The Future of Web Development: Trends to Watch',
-      excerpt: 'Stay ahead of the curve with these emerging web development trends that are shaping the future of digital experiences.',
-      category: 'Web Development',
-      author: 'David Rodriguez',
-      date: 'March 10, 2024',
-      image: 'https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg',
-      readTime: '7 min read',
-    },
-    {
-      title: 'Maximizing ROI with Digital Marketing',
-      excerpt: 'Learn proven strategies to increase your return on investment through targeted digital marketing campaigns and data-driven decisions.',
-      category: 'Digital Marketing',
-      author: 'Emily Taylor',
-      date: 'March 8, 2024',
-      image: 'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg',
-      readTime: '6 min read',
-    },
-    {
-      title: 'Mobile App Development: Native vs Cross-Platform',
-      excerpt: 'A comprehensive comparison to help you choose the right approach for your mobile app development project.',
-      category: 'Mobile Apps',
-      author: 'James Wilson',
-      date: 'March 5, 2024',
-      image: 'https://images.pexels.com/photos/887751/pexels-photo-887751.jpeg',
-      readTime: '9 min read',
-    },
-    {
-      title: 'AI-Powered Chatbots: Best Practices',
-      excerpt: 'Implement effective AI chatbots that enhance customer experience and streamline your support operations.',
-      category: 'AI',
-      author: 'Sarah Johnson',
-      date: 'March 3, 2024',
-      image: 'https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg',
-      readTime: '7 min read',
-    },
-    {
-      title: 'Local SEO: Dominating Your Geographic Market',
-      excerpt: 'Master local SEO strategies to attract nearby customers and dominate search results in your area.',
-      category: 'SEO',
-      author: 'Michael Chen',
-      date: 'March 1, 2024',
-      image: 'https://images.pexels.com/photos/196650/pexels-photo-196650.jpeg',
-      readTime: '8 min read',
-    },
-    {
-      title: 'Progressive Web Apps: The Future is Now',
-      excerpt: 'Discover why PWAs are becoming the preferred choice for businesses looking to deliver app-like experiences on the web.',
-      category: 'Web Development',
-      author: 'David Rodriguez',
-      date: 'February 28, 2024',
-      image: 'https://images.pexels.com/photos/270408/pexels-photo-270408.jpeg',
-      readTime: '10 min read',
-    },
-    {
-      title: 'Social Media Marketing Trends 2024',
-      excerpt: 'Stay competitive with the latest social media marketing trends and strategies that drive engagement and conversions.',
-      category: 'Digital Marketing',
-      author: 'Emily Taylor',
-      date: 'February 25, 2024',
-      image: 'https://images.pexels.com/photos/1449844/pexels-photo-1449844.jpeg',
-      readTime: '6 min read',
-    },
-  ];
-
-  const filteredArticles = articles.filter(article => {
+  const filteredArticles = blogPosts.filter(article => {
     const matchesSearch = article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory;
@@ -196,7 +113,7 @@ export default function BlogPage() {
                         {article.readTime}
                       </Badge>
                       <Button variant="link" className="p-0 h-auto text-[#00A9B0]" asChild>
-                        <Link href="#">
+                        <Link href={`/blog/${article.slug}`}>
                           Read More <ArrowRight className="ml-1" size={16} />
                         </Link>
                       </Button>

@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Rocket, Target, Code, Smartphone, Brain, Search, Palette, TrendingUp, Users, CircleCheck as CheckCircle2, Lightbulb, Settings, Zap, Star, ArrowRight, Globe, Shield, Award, Clock } from 'lucide-react';
+import { Rocket, Target, Code, Smartphone, Brain, Search, Palette, TrendingUp, Users, CircleCheck as CheckCircle2, Lightbulb, Settings, Zap, Star, ArrowRight, Globe, Shield, Award, Clock, Quote, Sparkles } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import Fade from 'embla-carousel-fade';
@@ -144,24 +144,45 @@ export default function Home() {
 
   const testimonials = [
     {
-      name: 'Sarah Johnson',
-      role: 'CEO, TechStart Inc',
+      name: 'Ananya Gupta',
+      role: 'Co-founder, DilliKart (Delhi)',
       content:
-        'Techversoft Innovations transformed our digital presence. Their expertise in web development and SEO increased our traffic by 250%.',
+        'Their Shopify + custom React build took our catalog live in 5 weeks and improved checkout conversions by 32%. Clear communication and fast turnarounds.',
       rating: 5,
     },
     {
-      name: 'Michael Chen',
-      role: 'Founder, GrowthHub',
+      name: 'Rohan Iyer',
+      role: 'Product Head, FinNova Pay (Bengaluru)',
       content:
-        'The mobile app they developed exceeded our expectations. Professional, timely, and incredibly talented team.',
+        'The team shipped a secure UPI-ready mobile app with stellar performance. QA cycles were tight and they handled RBI compliance updates without delays.',
       rating: 5,
     },
     {
-      name: 'Emily Rodriguez',
-      role: 'Marketing Director, Innovate Co',
+      name: 'Meera Nair',
+      role: 'Marketing Lead, CarePlus Clinics (Kochi)',
       content:
-        'Our Meta Ads campaigns have never performed better. They truly understand digital marketing and deliver results.',
+        'Our SEO and Meta Ads revamp doubled appointment bookings in 3 months. They obsess over analytics and keep us in the loop with weekly reports.',
+      rating: 5,
+    },
+    {
+      name: 'Kabir Malhotra',
+      role: 'Director, Malhotra Logistics (Mumbai)',
+      content:
+        'Techversoft digitised our fleet tracking with a clean dashboard and WhatsApp alerts. Downtime dropped and dispatch is visibly faster.',
+      rating: 4,
+    },
+    {
+      name: 'Priya Menon',
+      role: 'CEO, Sattva Organics (Hyderabad)',
+      content:
+        'They redesigned our D2C site, set up CRO tests, and bumped average order value by 18%. The handover docs were solid for our small team.',
+      rating: 5,
+    },
+    {
+      name: 'Arjun Singh',
+      role: 'Founder, EduTrail Prep (Chandigarh)',
+      content:
+        'Our LMS went from buggy to smooth. Page load times halved and student support tickets dropped. They also trained our in-house devs.',
       rating: 5,
     },
   ];
@@ -414,34 +435,73 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Client Testimonials</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              What our clients say about working with us
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#070f1f] via-[#0c1a32] to-[#071120]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,169,176,0.2),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(0,169,176,0.18),transparent_30%),radial-gradient(circle_at_50%_90%,rgba(0,169,176,0.12),transparent_35%)]" />
+        <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(120deg,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(60deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[length:120px_120px]" />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-[#00A9B0] border border-white/10 backdrop-blur">
+              <Sparkles size={16} />
+              Trusted by founders across India
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4 text-white">Client Testimonials</h2>
+            <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mt-3">
+              Stories from brands we’ve scaled with design, engineering, and performance marketing.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="relative">
-                <CardContent className="p-8">
-                  <div className="flex mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="fill-yellow-400 text-yellow-400" size={20} />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 mb-6 italic leading-relaxed">
-                    "{testimonial.content}"
-                  </p>
-                  <div>
-                    <p className="font-bold">{testimonial.name}</p>
-                    <p className="text-sm text-gray-500">{testimonial.role}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+
+          <Carousel
+            opts={{ loop: true, align: 'start' }}
+            plugins={[Autoplay({ delay: 4200, stopOnInteraction: false })]}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-6">
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem
+                  key={index}
+                  className="pl-6 basis-full md:basis-1/2 lg:basis-1/3"
+                >
+                  <Card className="h-full bg-white/10 border border-white/10 backdrop-blur-xl text-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-2">
+                    <CardContent className="p-7 flex flex-col h-full gap-4">
+                      <div className="flex items-center gap-3 text-amber-400">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className="fill-amber-400 text-amber-400 drop-shadow" size={18} />
+                        ))}
+                        <span className="text-xs uppercase tracking-[0.2em] text-amber-200/80">
+                          Rated
+                        </span>
+                      </div>
+
+                      <div className="flex items-start gap-3 text-slate-100 leading-relaxed flex-1">
+                        <div className="mt-1 text-[#00A9B0]">
+                          <Quote size={20} />
+                        </div>
+                        <p className="italic text-slate-200/90">
+                          "{testimonial.content}"
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-3 pt-2 border-t border-white/10">
+                        <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#00A9B0] to-[#0dd3dc] text-[#041023] font-bold flex items-center justify-center">
+                          {testimonial.name
+                            .split(' ')
+                            .map((n) => n[0])
+                            .slice(0, 2)
+                            .join('')}
+                        </div>
+                        <div>
+                          <p className="font-semibold text-white">{testimonial.name}</p>
+                          <p className="text-sm text-slate-300">{testimonial.role}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </div>
       </section>
 
